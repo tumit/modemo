@@ -1,0 +1,24 @@
+[plugins]
+fnox-env = "https://github.com/jdx/mise-env-fnox"
+
+[tools]
+java = "jetbrains-25"
+fnox = "latest"
+
+[env]
+_.fnox-env = { tools = true }
+
+[tasks.enc]
+description = "jasyptEncrypt"
+usage = '''
+arg "<input>" help="input to encrypt"
+arg "<password>" help="password to encrypt"
+'''
+run = "./gradlew jasyptEncrypt -Pinput=${usage_input} -Ppassword=${usage_password}"
+[tasks.dec]
+description = "jasyptDecrypt"
+usage = '''
+arg "<input>" help="input for decrypt"
+arg "<password>" help="password for decrypt"
+'''
+run = "./gradlew jasyptDecrypt -Pinput=${usage_input} -Ppassword=${usage_password}"

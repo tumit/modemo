@@ -1,0 +1,67 @@
+plugins {
+	id 'java'
+	id 'org.springframework.boot' version '4.0.5'
+	id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'dev.tumit'
+version = '0.0.1-SNAPSHOT'
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(25)
+	}
+}
+
+repositories {
+	mavenCentral()
+}
+
+ext {
+	set('springModulithVersion', "2.0.5")
+}
+
+dependencies {
+	implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+	implementation 'org.springframework.modulith:spring-modulith-starter-core'
+	testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
+	testImplementation 'org.springframework.modulith:spring-modulith-starter-test'
+	implementation 'com.github.ulisesbocchio:jasypt-spring-boot-starter:4.0.4'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+dependencyManagement {
+	imports {
+		mavenBom "org.springframework.modulith:spring-modulith-bom:${springModulithVersion}"
+	}
+}
+
+tasks.named('test') {
+	useJUnitPlatform()
+}
+
+tasks.register("jasyptEncrypt", JavaExec) {
+	classpath = sourceSets.main.runtimeClasspath
+	mainClass = "org.jasypt.intf.cli.JasyptPBEStringEncryptionCLI"
+
+	args = [
+			"algorithm=PBEWITHHMACSHA512ANDAES_256",
+			"ivGeneratorClassName=org.jasypt.iv.RandomIvGenerator",
+			"input=${project.findProperty("input")}",
+			"password=${project.findProperty("password")}"
+	]
+}
+
+tasks.register("jasyptDecrypt", JavaExec) {
+	classpath = sourceSets.main.runtimeClasspath
+	mainClass = "org.jasypt.intf.cli.JasyptPBEStringDecryptionCLI"
+
+	args = [
+			"algorithm=PBEWITHHMACSHA512ANDAES_256",
+			"ivGeneratorClassName=org.jasypt.iv.RandomIvGenerator",
+			"input=${project.findProperty("input")}",
+			"password=${project.findProperty("password")}"
+	]
+}
+
+

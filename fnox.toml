@@ -1,0 +1,8 @@
+default_provider = "age"
+
+[providers.age]
+type = "age"
+recipients = ["age1022ate9f6dfdnnacvfgkajhfgc8gjuhw9ma367u6r7syp4wfn9ys4c0fmc"]
+
+[secrets]
+GOLD_API_TOKEN= { provider = "age", value = "YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSAxV0NJejNLUG5RSkIxMzdEZmFyTmcxVDJvc29wM0V1SkdaYm0wcC9hNTM4CmIvY25ncjB0UVNEZjQrV09yNFI2OVdLK1ZlODZyZ1c4RUJhY080dGc3ZWcKLT4gQjotZ3JlYXNlIFVtVytrbjt1IHd1QgoraUZuYmxRVy9FVFhteHRLbUM4VUQ5SG10Z3VxVllrTER6dwotLS0gZCs3d015RUh6L3pFT2o0MVoxdURDSkY0UjdEcmtTY0NrSTBKOGFmMENORQorlfBJ2KuaCoOdxoREdBOHpaWqIGqvXYZ/hZB44hsQAqv55tURpte8TmQWF3fNyCB74QQfULnw0wI=" }
